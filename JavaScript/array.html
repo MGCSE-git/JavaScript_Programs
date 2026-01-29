@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Arrays</h1>
+
+<p id="demo"></p>
+
+<script>
+const cars = ["Saab", "Volvo", "BMW","Renault", "Maruthi"];
+let person = [{fName:"Geetha",lName:"Muthusamy",age:45},{fName:"Latha",lName:"Rajan",age:40},{"fName":"Ramkumar","lName":"Palanisamy","age":32}];
+
+
+/*let i;
+let cname = prompt("Enter the name of the car you want to search:");
+alert("You entered: "+cname);
+let l = cars.length;
+alert("Cars in the array: "+cars);
+cars[0] = "Tata";
+alert("After changing the first element: "+cars);
+cars.push("Audi");
+alert("After adding a new element: "+cars);
+alert("No of cars: "+l);
+for(i=0;i<l;i++){
+    if(cars[i] == cname){
+        alert("Car found at position: "+(i+1));
+        break;
+    }
+}*/
+//document.getElementById("demo").innerHTML = "Your car is found at position"+(i+1);
+let i,l = person.length;
+alert("No of persons: "+l);
+document.write("<table border='1'><tr><th>First Name</th><th>Last Name</th><th>Age</th></tr>");
+for(i=0;i<l;i++){
+    document.write("<tr>");
+    document.write("<td>"+person[i].fName+"</td>");
+    document.write("<td>"+person[i].lName+"</td>");
+    document.write("<td>"+person[i].age+"</td></tr>");
+}
+document.write("</table>");
+//document.getElementById("demo").innerHTML = JSON.stringify(person[0]);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<html>
+	<head>
+		<title>JavaScript Alert Message</title>
+		<script>
+			//alert("You are using JavaScript");
+		</script>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	</head>
+	<body>
+		<!--<h1 id="pep" onclick="changeText()">Pep Softwares</h1>
+		<img id="pic" src="../Images/UI Course.png" onmouseout = "replacePic()" onmouseover="changePic()"/>-->
+		<div class="container w-50 p-3 te" style="background-color: rgb(243, 233, 194);">
+			
+			<h2 >Mobile Recharge Plans</h2>
+			
+			<form name="myForm">
+				<label>Choose your Plan</label>
+				<select name="plan">
+					<option selected>Select</option>
+					<option value="A">A</option>
+					<option value="B">B</option>
+					<option value="C">C</option>
+					<option value="D">D</option>
+					
+				</select><br><br>
+				<label>Date of Birth</label><br/>
+				<input type="date" name="dob"/><br/><br/>
+				<input class="form-control w-25 bg-primary position-relative mt-3 start-50 end-50 translate-middle" type="button" onclick="rechargePlan()" value="Recharge"/>
+			</form>
+			<h4 id="result" class="text-center"></h4>
+		</div>
+		
+		<script>
+			
+			function rechargePlan(){
+				var plan,res;
+				var msg;
+				//var dob = document.myForm.dob.value;
+				
+				plan=document.myForm.plan.value;
+				
+				//alert("Your Date of Birth is "+dob);
+				switch(plan){
+					case 'A':
+						msg="SMS:100, Data:1GB/day, Voice calls:2hrs";
+						break;
+					case 'B':
+						msg="SMS:150, Data:1GB/day, Voice calls:3hrs";
+						break;
+					case 'C':
+						msg="SMS:100, Data:2GB/day, Voice calls:2hrs";
+						break;	
+					case 'D':
+						msg="SMS:200, Data:2GB/day, Voice calls:3hrs";
+						break;
+					default:
+						msg="No such plan exist. Please choose correct plan(A/B/C/D)";
+						break;
+				}
+					var res = document.getElementById("result");
+					res.innerHTML=msg;	
+					res.setAttribute("style","background-color:dodgerblue;width:250px");
+					
+				
+			}
+			
+		</script>
+	</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Arrays</h1>
+
+<p id="demo"></p>
+
+<script>
+    let visitors = [101, 102, 103, 101, 104, 102, 105];
+    alert("Visitors: " + visitors);
+    for(let i = 0; i < visitors.length; i++) {
+        for(let j = i + 1; j < visitors.length; j++) {
+            if(visitors[i] === visitors[j]) {
+                visitors.splice(j, 1);
+                j--; // Adjust index after removal
+            }
+        }
+    }
+    document.getElementById("demo").innerHTML = "Unique Visitors: " + visitors;
+</script>
+</body>
+</html>

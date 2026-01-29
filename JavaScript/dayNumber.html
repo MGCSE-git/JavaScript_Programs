@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Variables in JavaScript</title>
+        
+    </head>
+    <body>
+        <h2>Welcome to JavaScript</h2>
+        <h4>Month Name to Number</h4>
+        <img src="../Images/UI Course.png" height="150px" width="200px" id="pic" onmouseover="enlarge()" onmouseout="revert()"/>
+        <form>
+            
+            <input class="form-control start-50 end-50" type="text" placeholder="Month Name" id="monthName"/>
+            <input type="button" value="Convert" onclick="convert()"/>
+        </form>
+        <h4 id="result"></h4>
+        <!--Simple Calculator-->
+        <form>
+            <input type="text" id="num1" placeholder="Enter the first no."/><br/>
+            <input type="text" id="num2" placeholder="Enter the second no."/><br/>
+            <!--<input type="text"  placeholder="Enter '+,-,*,or/' to perform the math operation"/>-->
+            <br/>
+            <input type="radio" name="opr" value="+">+ &nbsp;&nbsp;
+            <input type="radio" name="opr" value="-">- &nbsp;&nbsp;
+            <input type="radio" name="opr" value="*">* &nbsp;&nbsp;
+            <input type="radio" name="opr" value="/">/ &nbsp;&nbsp;<br/>
+            <label>Choose the Operation</label>
+            <input type="button" value="Calculate" onclick="calc()"/><br/>
+            <select id="operation" onchange="calc()">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select><br/><br/>
+            <label>Your Skill Set</label><br/>
+            <input type="checkbox" name="skills" value="Java"/>Java
+            <input type="checkbox" name="skills" value="Python"/>Python
+            <input type="checkbox" name="skills" value="Fullstack"/>Fullstack Development<br/>
+            <input type="checkbox" name="skills" value="UI Design"/>UI Design
+            <input type="checkbox" name="skills" value="Graphics Design"/>Graphics Desing<br/><br/>
+            <input type="button" value="Get Skills" onclick="getSkills()"/>
+        </form>
+        <h4 id="result1"></h4>
+        <!--  -->
+        <script>
+           //Simple Math operations using Switch Case
+           function enlarge(){
+            let img = document.getElementById("pic");
+            img.setAttribute("style","height:250px;width:300px;border:5px purple solid;");
+           }
+           function revert(){
+            let img = document.getElementById("pic");
+            img.setAttribute("style","height:150px;width:200px;");
+           }
+           function calc(){
+                let x = parseInt(document.getElementById("num1").value);
+                let y = parseInt(document.getElementById("num2").value);
+                let opr = document.getElementById("operation").value;
+                
+                //let oprs = document.getElementsByName("opr");
+                
+                /*for(let i=0;i<oprs.length;i++){
+                    if(oprs[i].checked){
+                        opr = oprs[i].value;
+                        break;
+                    }
+                }*/
+                let res = document.getElementById("result1");
+                let z;
+                switch(opr){
+                    case '+':
+                        z = x + y;
+                        break;
+                    case '-':
+                        z = x - y;
+                        break;
+                    case '*':
+                        z = x * y;
+                        break;
+                    case '/':
+                        z = x / y;
+                        break;
+                    default:
+                        res.innerHTML = "You have given the wrong operator";
+                        break;
+                }
+                
+                res.innerHTML = "Result is "+z;
+           }
+           function getSkills(){
+                let skillSet = document.getElementsByName("skills");
+                let len = skillSet.length;
+                let res="";
+                for(let i=0;i<len;i++){
+                    if(skillSet[i].checked){
+                        res+=skillSet[i].value+"<br/>";
+                    }
+                }
+               let res1 = document.getElementById("result1"); 
+               res1.innerHTML=res;
+           }
+           function convert(){
+                let month = document.getElementById("monthName").value;
+           
+                let res = document.getElementById("result");            
+             let x; 
+                switch(month){
+                    case 'JAN':
+                        x = 1;
+                        break;
+                    case 'FEB':
+                        x=2;
+                        break;
+                    case 'MAR':
+                        x=3
+                        break;
+                    case 'APR':
+                        x=4
+                        break;
+                    case 'MAY':
+                    x=5;
+                        break;
+                    case 'JUN':
+                    x=6;
+                        break;
+                    default:
+                        alert("Give the month name from JAN to JUN");
+                        break;
+                }
+                res.innerHTML = x;
+           }
+            
+           
+          // document.writeln("Month is "+x);
+        </script>
+    </body>
+</html>

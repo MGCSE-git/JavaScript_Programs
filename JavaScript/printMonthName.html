@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Dates</h1>
+<h2>The getFullYear() Method</h2>
+<p>Return the full year of a date object:</p>
+
+<p id="demo"></p>
+<p id="demo1"></p>
+<p id="demo2"></p>
+<p id="demo7"></p>
+<p id="demo3"></p>
+<p id="demo4"></p>
+<p id="demo5"></p>
+<p id="demo6"></p>
+
+<script>
+const d = new Date()
+const dt = new Date("1/23/2009");
+
+document.getElementById("demo").innerHTML = "Year: "+d.getFullYear();
+document.getElementById("demo1").innerHTML = "Month: "+d.getMonth();
+document.getElementById("demo2").innerHTML = "Day: "+d.getDay();
+document.getElementById("demo7").innerHTML = "Date: "+d.getDate();
+document.getElementById("demo3").innerHTML = "Hours: "+d.getHours();
+document.getElementById("demo4").innerHTML = "Minutes: "+d.getMinutes();
+document.getElementById("demo5").innerHTML = "Seconds: "+d.getSeconds();
+document.getElementById("demo6").innerHTML = "Milliseconds: "+d.getMilliseconds();
+
+let m = dt.getMonth();
+alert(m);
+m = m+1;
+let mName;
+switch(m){
+	case 1: 
+    	mName = "January";
+        break;
+    case 2: 
+    	mName = "February";
+        break;
+    case 3: 
+    	mName = "March";
+        break;
+    case 4: 
+    	mName = "April";
+        break;
+    default:
+    	alert("Invalid month");
+        break;
+  }
+  alert("Month is "+mName);
+
+  /* Book Seats if Empty*/
+  /*let seats = ["Empty", "Booked", "Empty", "Empty", "Booked", "Empty", "Empty", "Booked", "Empty", "Empty"];
+let status;
+const n =3;
+if(seats[n-1]==="Empty"){
+	seats[n-1]="Booked";
+    status = "Booked";
+    }
+else
+	status = "Seat Not Avaailable";
+alert(status+" "+seats);
+*/
+</script>
+</body>
+</html>

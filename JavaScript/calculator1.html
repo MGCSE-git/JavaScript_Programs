@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator using Do While in JavaScript</title>
+        <script>
+            
+            let choice;
+
+do {
+    // Show the calculator functions and get the option
+    choice = parseInt(prompt(
+        "Simple Calculator\n\n" +
+        "Choose an operation:\n" +
+        "1. Addition (+)\n" +
+        "2. Subtraction (-)\n" +
+        "3. Multiplication (*)\n" +
+        "4. Division (/)\n" +
+        "5. Exit\n\n" +
+        "Enter your choice (1-5):"
+    ));
+
+        //Get the inputs for the numbers
+        const num1 = parseFloat(prompt("Enter first number:"));
+        const num2 = parseFloat(prompt("Enter second number:"));
+        let result;
+
+        //Perform the operation based on the choice
+        switch (choice) {
+            case 1:
+                result = num1 + num2;
+                //alert(`Result: ${num1} + ${num2} = ${result}`);
+                break;
+            case 2:
+                result = num1 - num2;
+                //alert(`Result: ${num1} - ${num2} = ${result}`);
+                break;
+            case 3:
+                result = num1 * num2;
+                //alert(`Result: ${num1} * ${num2} = ${result}`);
+                break;
+            case 4:
+                if (num2 !== 0) {
+                    result = num1 / num2;
+                    //alert(`Result: ${num1} / ${num2} = ${result}`);
+                } else {
+                    alert("Error: Division by zero is not allowed.");
+                }
+                break;
+        }
+        alert(`Result: ${num1} + ${num2} = ${result}`);
+        //let c = 
+} while (choice <= 5);
+
+                
+        </script>
+        
+    </head>    
+    <body>
+         <h4 id="result1"></h4>
+        
+    </body>
+    
+</html>

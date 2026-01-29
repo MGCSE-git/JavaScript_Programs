@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        /* Basic styling for calculator */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .calculator {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            width: 260px;
+        }
+        input[type="text"] {
+            width: 100%;
+            height: 50px;
+            font-size: 20px;
+            text-align: right;
+            margin-bottom: 10px;
+            padding: 5px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            height: 50px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background-color: #eee;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #ddd;
+        }
+        .operator {
+            background-color: #f9a825;
+            color: white;
+        }
+        .operator:hover {
+            background-color: #f57f17;
+        }
+        .equal {
+            background-color: #388e3c;
+            color: white;
+        }
+        .equal:hover {
+            background-color: #2e7d32;
+        }
+        .clear {
+            background-color: #d32f2f;
+            color: white;
+        }
+        .clear:hover {
+            background-color: #b71c1c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <!-- Display for showing numbers and results -->
+    <input type="text" id="display" disabled>
+
+    <!-- Calculator buttons -->
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="appendValue('/')">/</button>
+        <button onclick="appendValue('*')">*</button>
+        <button onclick="appendValue('-')">-</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('.')">.</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="equal" onclick="calculateResult()">=</button>
+
+        <button onclick="appendValue('0')">0</button>
+    </div>
+</div>
+
+<script>
+    // Function to add a value to the display
+    function appendValue(num) {
+        let x = document.getElementById("display").value;
+        //document.getElementById("display").value += value;
+        if(num!='+' || num!='-' || num!='*' || num!='/'){
+            x = x+num;
+        }
+        else{
+            n1 = x;
+            opr = num;
+            x = 
+        }
+        switch(num){
+            case '+':
+            case '-':
+            case '*':
+            case '/':
+                opr = num;
+                num
+        }
+        x = x+num;
+    }
+
+    // Function to clear the display
+    function clearDisplay() {
+        document.getElementById("display").value = "";
+    }
+
+    // Function to calculate and display the result
+    function calculateResult() {
+        try {
+            let y = document.getElementById("display").value;
+            let result = eval(y);
+            //let result = eval(document.getElementById("display").value);
+            document.getElementById("display").value = result;
+        } catch (error) {
+            alert("Invalid Input!");
+        }
+    }
+</script>
+
+</body>
+</html>

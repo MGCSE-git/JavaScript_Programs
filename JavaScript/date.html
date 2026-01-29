@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>JavaScript Dates</h1>
+<h2>Using new Date()</h2>
+<p>new Date() without arguments, creates a date object with the current date and time:</p>
+
+<p id="demo"></p>
+<p id="demo1"></p>
+
+<script>
+const d = new Date();
+const d1 = new Date(86400000);
+const d2 = new Date("2010-10-25");
+
+let yr1 = d.getYear();
+let yr2 = d2.getYear();
+
+let m1 = d.getMonth();
+let m2 = d2.getMonth();
+
+let dt1 = d.getDate();
+let dt2 = d2.getDate();
+if(dt1<dt2)
+{
+	dt1 = dt1 + 30;
+    m1--;
+}
+let days = dt1 - dt2;
+alert("M1: "+m1+" M2: "+m2);
+alert("Dt1: "+dt1+" Dt2:"+dt2);
+
+if(m1<m2)
+{
+	m1 = m1 + 12;
+    yr1--;
+}
+let m = m1 - m2;
+let yr = yr1 - yr2;
+
+let day = d2.getDay();
+alert("Day: "+day);
+let dName;
+switch(day){
+	case 0:
+    	dName = "Sunday";
+        break;
+   	case 1:
+    	dName = "Monday";
+        break;
+   	case 2:
+    	dName = "Tuesday";
+        break;
+   	case 3:
+    	dName = "Wednesday";
+        break;
+   	case 4:
+    	dName = "Thursday";
+        break;
+   	case 5:
+    	dName = "Friday";
+        break;
+   	case 6:
+    	dName = "Saturday";
+        break;
+    default:
+    	dName = "Invalid Day";
+        break;
+}
+
+let hr = d.getHours();
+let min = d.getMinutes();
+let sec = d.getSeconds();
+document.getElementById("demo").innerHTML = "Age: "+yr+" Yrs "+m+" Months "+days+" Days"+"<br/>You are born on "+dName;
+document.getElementById("demo").innerHTML = hr+" : "+min+" : "+sec;
+
+while(hr>17)
+{
+	
+    while(sec >= 0)
+    {
+    	sec--;
+        document.getElementById("demo").innerHTML = hr+" : "+min+" : "+sec;
+    }
+    if(min == 0)
+    {
+    	hr--;
+    }
+}
+</script>
+
+</body>
+</html>

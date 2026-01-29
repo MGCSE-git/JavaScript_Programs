@@ -1,0 +1,100 @@
+<html>
+	<head>
+		<title>JavaScript Alert Message</title>
+		<script>
+			//alert("You are using JavaScript");
+		</script>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	</head>
+	<body>
+		<!--<h1 id="pep" onclick="changeText()">Pep Softwares</h1>
+		<img id="pic" src="../Images/UI Course.png" onmouseout = "replacePic()" onmouseover="changePic()"/>-->
+		<div class="container w-50 p-3 te" style="background-color: rgb(243, 233, 194);">
+			<h2 >Welcome to Pep Softwares</h2>
+			<h4>Learn at your Pace</h4>
+			<form name="myForm">
+				<input class="form-control start-50 end-50" type="text" placeholder="Username" name="uname" required/><br>
+				<input class="form-control start-50 end-50" type="password" placeholder="Password" name="pass" required/><br>
+				<input class="form-control w-25 bg-primary position-relative mt-3 start-50 end-50 translate-middle" type="button" onclick="register()" value="Login"/>
+			</form>
+			<h2 id="result"></h2>
+		</div>
+		
+		<script>
+			var n=prompt("Enter a number");
+			checkNo(n);
+		/*	var x = document.getElementById("pep");
+			calc();
+			alert("Hai");
+			getUserDetails();
+			function changeText(){
+				x.innerHTML = x.innerHTML + " UI/UX Design Studio"; 
+				//alert("Clicked Me");
+			}
+			function changePic(){
+				var p = document.getElementById("pic");
+				p.setAttribute("src","../Images/UI_Design1.jpg");
+			}
+			function replacePic(){
+				var p = document.getElementById("pic");
+				p.setAttribute("src","../Images/UI Course.png");
+			}
+			function calc(){
+				alert("In clac");
+				var a,b;
+				var c;
+				var n1=23.6,n2='A';
+				var name,age;
+				a = parseInt(prompt("Enter the first no.:"));
+				b = parseInt(prompt("Enter the second no.:"));
+				c = a + b;
+				d = n1 + n2;
+				
+			}
+			function getUserDetails(){
+				alert("In getUserDetails");
+				var name,age,mark;
+				name = prompt("Enter your name");
+				age = parseInt(prompt("Enter your age"));
+				mark = parseInt(prompt("Enter your mark"));
+				if(age>=18&&mark>49){
+					alert("You are eligible candidate to write the test");
+				}
+				else{
+					alert("You are not eligible candidate to write the test");
+				}
+			}*/
+			function register(){
+				var name,pwd;
+				name=document.myForm.uname.value;
+				pwd=document.myForm.pass.value;
+				//event.preventDefault();
+				var res=confirm("Do you want to submit the data?");
+				if(res){
+					var r = document.getElementById("result");
+					r.innerHTML=name+"<br>"+pwd;	
+					r.setAttribute("style","background-color:dodgerblue;width:250px");
+					//document.write("<h2>Username: "+name+"</h2>");
+					//document.write("<h2>Password: "+pwd+"</h2>");
+				}
+				else{
+					alert("Please check your data");
+				}
+			}
+			function checkNo(num){
+				
+				if(num%2==0){
+					alert(n+" is an even no.");
+				}
+				else{
+					alert(n+" is an odd no.");
+				}
+				var x=3,y=5;
+				var z=x&y;
+				alert(x+"\n"+y);
+				alert(x+" & "+y+" = "+z);//3 & 5 = 1
+				//sum of 3 and 5 is 8
+			}
+		</script>
+	</body>
+</html>
